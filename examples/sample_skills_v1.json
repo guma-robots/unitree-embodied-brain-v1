@@ -1,0 +1,64 @@
+{
+  "schema": "guma_brain_v1_skills/1.0",
+  "skills": [
+    {
+      "name": "query_battery_status",
+      "description": "Read-only query for simulated battery state of charge.",
+      "category": "read_only",
+      "params": []
+    },
+    {
+      "name": "wave_greeting",
+      "description": "Execute a bounded single-arm wave gesture in simulation.",
+      "category": "motion",
+      "params": [
+        {
+          "name": "hand",
+          "type": "string",
+          "description": "Left or right arm",
+          "required": true,
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "speed_scale",
+          "type": "number",
+          "description": "Normalized speed scale",
+          "required": true,
+          "min_value": 0.5,
+          "max_value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "step_forward_m",
+      "description": "Bounded forward locomotion step in simulation.",
+      "category": "motion",
+      "params": [
+        {
+          "name": "distance_m",
+          "type": "number",
+          "description": "Step distance in meters",
+          "required": true,
+          "min_value": 0.1,
+          "max_value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "emergency_stop",
+      "description": "Unconditional E-stop latch cutting all motion commands.",
+      "category": "safety_stop",
+      "params": [
+        {
+          "name": "reason",
+          "type": "string",
+          "description": "Audit log reason",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

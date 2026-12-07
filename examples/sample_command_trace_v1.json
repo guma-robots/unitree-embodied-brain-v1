@@ -1,0 +1,25 @@
+[
+  {
+    "now_ms": 100,
+    "heartbeat_ms": 95,
+    "skill": "query_battery_status",
+    "arguments": {}
+  },
+  {
+    "now_ms": 200,
+    "heartbeat_ms": 195,
+    "skill": "wave_greeting",
+    "arguments": {
+      "hand": "right",
+      "speed_scale": 0.85
+    }
+  },
+  {
+    "now_ms": 300,
+    "heartbeat_ms": 295,
+    "skill": "emergency_stop",
+    "arguments": {
+      "reason": "demo_end_stop"
+    }
+  }
+]
