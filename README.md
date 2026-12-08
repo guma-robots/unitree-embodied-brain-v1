@@ -1,54 +1,86 @@
-> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
-
 <div align="center">
-  <h1>Unitree Embodied Brain v1</h1>
-  <p><strong>Open skill registry, JSON Schema LLM/VLM tool-calling exporter, and command trace simulator for Unitree humanoid &amp; quadruped robots.</strong></p>
+  <h1>Unitree Embodied Brain (`v2.0.0`)</h1>
+  <p><strong>Zero-dependency embodied task planner (offline deterministic + opt-in local Ollama / OpenAI-compatible LLM), acyclic Skill DAG hard safety gate for Unitree G1 (29-DoF), Go2, B2, As2-W &amp; H2-X, and interactive <code>127.0.0.1</code> browser audit console.</strong></p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_3.0-2563EB?style=flat-square" alt="License AGPL-3.0"></a>
-    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-    <img src="https://img.shields.io/badge/Robots-Unitree_G1_%7C_H2--X_%7C_Go2_%7C_B2-0F172A?style=flat-square" alt="Unitree Robots">
-    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+    <span>🌎 <strong>English</strong></span> |
+    <a href="README_zh.md">🇨🇳 简体中文</a>
   </p>
   <p>
-    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_battle_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_battle.gif" width="82%" alt="Unitree G1 Dynamic Skill Execution"></a><br>
-    <sub>Click the animation to watch the full 1080p Unitree G1 arena clip</sub>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_3.0-2563EB?style=flat-square" alt="AGPL-3.0 License"></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
+    <img src="https://img.shields.io/badge/Version-v2.0.0-16A34A?style=flat-square" alt="v2.0.0">
+    <img src="https://img.shields.io/badge/Robots-G1_%7C_Go2_%7C_B2_%7C_As2--W_%7C_H2--X-0F172A?style=flat-square" alt="Unitree Robots">
+    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Part_of-GUMA_Unitree_Toolkit-F59E0B?style=flat-square" alt="Part of GUMA Unitree Toolkit"></a>
+  </p>
+  <p>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_battle_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_battle.gif" width="80%" alt="Unitree G1 Dynamic Skill Execution"></a><br>
+    <sub>Click the GIF to watch the full 1080p Unitree G1 arena clip</sub>
   </p>
 </div>
 
-## What It Does
+## ⚡ 30-Second Quickstart (`v2.0.0`)
 
-- **Declarative Skill Registry**: Define robot skills, parameter bounds, and safety levels in clean JSON so LLM/VLM planners invoke validated actions.
-- **JSON Schema Tool Exporter**: Automatically converts your skill catalog into standard function-calling tool schemas (zero API keys needed).
-- **Command Trace Simulator**: Dry-run multi-step agent action plans with unconditional `emergency_stop` / `damping_stop` priority before touching physical hardware.
-
-## ⚡ Quickstart
+Runs on **pure Python `3.10+` with zero external dependencies and zero API keys required**:
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/unitree-embodied-brain-v1.git
-unitree-brain-v1 export-tools --skills examples/sample_skills_v1.json
-unitree-brain-v1 simulate --skills examples/sample_skills_v1.json --commands examples/sample_command_trace_v1.json --strict
+# 1. Install
+pip install git+https://github.com/guma-robots/unitree-embodied-brain-v1.git
+
+# 2. Plan & audit a natural-language task offline (deterministic backend -> Skill DAG -> hard safety gates)
+embodied-brain plan --robot g1 --task "Patrol zone A at 0.8 m/s, inspect target, wave greeting, then return to dock" --out plan.json --strict
+
+# 3. Verify hard robot capability gating (H2-X deterministically rejects backflips & dancing)
+embodied-brain plan --robot h2_x --task "Perform a backflip dance at 1.5 m/s" --strict
+
+# 4. Validate any saved Skill DAG JSON against any Unitree profile & battery state
+embodied-brain validate --robot b2 --dag plan.json --battery 15 --strict
+
+# 5. Launch the interactive 127.0.0.1 browser task orchestrator & safety audit console
+embodied-brain serve --robot g1 --port 8780
+# -> Open http://127.0.0.1:8780 (test presets, keepout map, battery RTH slider, Space = unconditional E-stop)
 ```
 
-## 🏗️ System Architecture
+## ✨ What's New in `v2.0.0`
+
+| Component | Module | What It Does |
+| --- | --- | --- |
+| **Per-Robot Hard Safety Gate** | `robot_safety.py` | Immutable safety profiles for **G1 (29-DoF)**, **Go2**, **B2**, **As2-W**, and **H2-X (31-DoF)** enforcing Kahn topological DAG acyclicity, speed/payload caps, 2D keepout-zone polygon &amp; path intersection checks, low-battery automatic RTH inhibition, morphology/capability blocks (e.g. H2-X forbids backflips &amp; dancing), and unconditional E-stop priority |
+| **Deterministic + Opt-In LLM Planner** | `planner.py` | Zero-key offline EN/ZH NL-to-DAG planner (`--backend deterministic`) plus opt-in local `--backend ollama` and `--backend openai-compat` (reads API key strictly from `--api-key-env`, never sends network calls by default; every LLM output is filtered through the exact same immutable safety gate) |
+| **Zero-CDN Browser Audit Console** | `sandbox_server.py` | Local `127.0.0.1:8780` HTML5 Canvas workspace map + live Skill DAG audit console with strict IPv4 loopback binding, `Authorization: Bearer` auth, SHA-256 CSP script hash (zero `unsafe-inline`), Host/Origin checks, and unconditional `POST /api/v1/estop` (`Space`) bypassing auth &amp; normal connection limits |
+| **v1.0.0 Skill Registry &amp; Trace Simulator** | `skills_registry.py`, `skills_to_tools.py`, `brain_supervisor.py` | Full backward compatibility (`unitree-brain-v1 export-tools` &amp; `simulate`) |
+
+## 🏗️ Architecture
 
 <p align="center">
   <img src="https://www.lllrobots.com/assets/github-media/arch_guma_unitree_stack.png" width="96%" alt="GUMA Unitree Full-Stack Architecture">
 </p>
 
-This module powers `guma brain-v1` inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**. For production voice/RAG navigation and multi-robot control, explore **[GUMA Robots Studio](https://www.lllrobots.com/en/studio.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-embodied-brain-v1)**.
+Part of the open-source **[GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)**.
+
+## ⚠️ Safety &amp; Scope Notes
+
+- Default execution (`--backend deterministic`, `serve`, `validate`, `simulate`) is **100% offline** and never transmits live motor commands.
+- **Unitree H2-X** is scoped strictly to bipedal research and static display; `dance_performance`, `choreo_routine`, `backflip_stunt`, and `high_dynamic_sprint` are hard-blocked in `ROBOT_PROFILES["h2_x"]`.
+- Verify all policies in `unitree_mujoco` with a wired hardware E-stop and overhead gantry before physical deployment.
 
 <details>
-<summary><strong>Development &amp; Local Tests</strong></summary>
+<summary><strong>🛠️ Development, Opt-In Ollama &amp; Tests</strong></summary>
 
 ```bash
-python3 -IB -m unittest discover -s tests -v
-```
+# Opt-in local Ollama planner (only sends HTTP to your local Ollama server when explicitly specified)
+embodied-brain plan --backend ollama --model qwen2.5:7b --robot g1 --task "Inspect zone A at 0.6 m/s"
 
-- Runs on Python 3.10+ standard library with zero external LLM API keys required.
-- Simulation mode never sends live motor commands; verify policies in `unitree_mujoco` with hardware E-stop before live robot execution.
+# Legacy v1.0.0 commands (from repo checkout)
+unitree-brain-v1 export-tools --skills examples/sample_skills_v1.json
+unitree-brain-v1 simulate --skills examples/sample_skills_v1.json --commands examples/sample_command_trace_v1.json --strict
+
+# Run full test suite
+python3 -IB -W error -m unittest discover -s tests -v
+```
 
 </details>
 
-## License
+## 📄 License &amp; Maintainer
 
-Dual-licensed under [AGPL-3.0](LICENSE) for open-source use, with commercial licensing available from **GUMA Robots** ([`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).
+Dual-licensed under **AGPL-3.0-only** ([`LICENSE`](LICENSE)); commercial licensing details in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: GUMA Robots Studio &amp; GUMA Motion Studio.

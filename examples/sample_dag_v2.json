@@ -1,0 +1,56 @@
+{
+  "robot_id": "g1",
+  "task": "Patrol zone A at 0.8 m/s, inspect equipment, wave greeting, then return to dock",
+  "nodes": [
+    {
+      "id": "n1_status",
+      "skill": "query_status",
+      "depends_on": [],
+      "arguments": {}
+    },
+    {
+      "id": "n2_nav_a",
+      "skill": "navigate_to",
+      "depends_on": [
+        "n1_status"
+      ],
+      "arguments": {
+        "target_x": 2.0,
+        "target_y": 1.0,
+        "speed_mps": 0.8
+      }
+    },
+    {
+      "id": "n3_inspect",
+      "skill": "inspect_target",
+      "depends_on": [
+        "n2_nav_a"
+      ],
+      "arguments": {
+        "target": "zone_a"
+      }
+    },
+    {
+      "id": "n4_wave",
+      "skill": "wave_greeting",
+      "depends_on": [
+        "n3_inspect"
+      ],
+      "arguments": {
+        "hand": "right"
+      }
+    },
+    {
+      "id": "n5_dock",
+      "skill": "return_to_dock",
+      "depends_on": [
+        "n4_wave"
+      ],
+      "arguments": {
+        "target_x": 0.0,
+        "target_y": 0.0,
+        "speed_mps": 0.6
+      }
+    }
+  ]
+}

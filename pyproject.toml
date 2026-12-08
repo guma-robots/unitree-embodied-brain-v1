@@ -1,18 +1,25 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-embodied-brain-v1"
-version = "1.0.0"
-description = "Zero-dependency v1.0 single-robot skill registry, JSON Schema tool exporter, safety-gated executor, and offline supervisor skeleton for Unitree humanoids."
+version = "2.0.0"
+description = "Zero-dependency embodied task planner (deterministic + opt-in Ollama/OpenAI-compat), Skill DAG hard safety gate for Unitree G1/Go2/B2/As2-W/H2-X, and interactive browser audit sandbox."
 readme = "README.md"
 license = {text = "AGPL-3.0-only"}
 requires-python = ">=3.10"
+dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
+keywords = ["unitree", "embodied-ai", "robotics", "safety-gate", "dag-planner", "unitree-g1", "unitree-go2", "unitree-b2", "unitree-h2"]
 
 [project.scripts]
+embodied-brain = "embodied_brain_v1.cli:main"
 unitree-brain-v1 = "embodied_brain_v1.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-embodied-brain-v1"
+Repository = "https://github.com/guma-robots/unitree-embodied-brain-v1"
 
 [tool.setuptools.packages.find]
 where = ["src"]

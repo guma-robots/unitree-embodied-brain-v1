@@ -1,0 +1,2 @@
+include LICENSE COMMERCIAL_LICENSE.md README.md README_zh.md
+include examples/*.json
