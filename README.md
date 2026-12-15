@@ -83,4 +83,4 @@ python3 -IB -W error -m unittest discover -s tests -v
 ## 📄 License &amp; Maintainer
 
 Dual-licensed under **AGPL-3.0-only** ([`LICENSE`](LICENSE)); commercial licensing details in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
-Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: GUMA Robots Studio &amp; GUMA Motion Studio.
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: Robots Studio &amp; Motion Studio.

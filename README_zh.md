@@ -57,4 +57,4 @@ embodied-brain serve --robot g1 --port 8780
 ## 📄 开源协议与维护方
 
 按 **AGPL-3.0-only** 开源（[`LICENSE`](LICENSE)），商业授权详见 [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)。
-由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业车队与动作软件：GUMA Robots Studio &amp; GUMA Motion Studio。
+由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业车队与动作软件：Robots Studio &amp; Motion Studio。
