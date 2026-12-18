@@ -1,3 +1,9 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Overseas New Unitree / Event Rental (EXW-DDP, custom quote · `400-160-6010`)**: [**Wholesale Quote**](https://www.lllrobots.com/en/wholesale-quote.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-embodied-brain-v1) | [**Event Rental**](https://www.lllrobots.com/en/services/robot-rental.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-embodied-brain-v1) *(H1-2/H2/H2-X for research & static display only; stage choreography uses G1/R1)*
+> **48-Pt Inspected Used Unitree Export (`400-110-1606`)**: [**JiFuBao (`robotandpet.com`)**](https://robotandpet.com/guides/brand-unitree.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-embodied-brain-v1) — live Shanghai bench-test video & battery health logs
+> **Custom Enterprise Dev & Shanghai Tech Tour**: [**Humanoid Box Carrying, Sorting & Multi-Skill Dev**](https://www.lllrobots.com/cases.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-embodied-brain-v1) | [**Book Shanghai Showroom / Overseas Tech Tour**](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-embodied-brain-v1)
+<!-- JIFUBAO_TOP_DESK:END -->
+
 <div align="center">
   <h1>Unitree Embodied Brain (`v2.0.0`)</h1>
   <p><strong>Zero-dependency embodied task planner (offline deterministic + opt-in local Ollama / OpenAI-compatible LLM), acyclic Skill DAG hard safety gate for Unitree G1 (29-DoF), Go2, B2, As2-W &amp; H2-X, and interactive <code>127.0.0.1</code> browser audit console.</strong></p>
